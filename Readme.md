@@ -98,6 +98,13 @@ Rendering Support
 * Detached-domain rendering
 * Rendering safety validation
 
+Interactive 3D Cybersecurity Dashboard
+
+* 3D Digital Twin: Interactive 3D visualization using Three.js/React Three Fiber with detailed 3D asset replicas (trains, towers, servers, signals, point machines, and interlocking cabinets).
+* Attack Path Simulator: Real-time traversal animation showing risk pathways, MITRE ATT&CK for ICS mappings, and IEC 62443 compliance findings.
+* Remediation & Clearance Panel: Detailed device-level post-remediation clearance status (risk-free, partially hardened, or still at risk) and network-wide risk reduction metrics.
+* Camera HUD & Controls: Complete orbit, pan, and zoom movements with target reset capabilities.
+
 ⸻
 
 Supported Standards
@@ -351,6 +358,40 @@ project/
 ├── examples/
 │
 └── outputs/
+
+⸻
+
+Installation & Execution
+
+### Backend Setup
+1. Install Python 3.10+
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Run the generator / validation pipeline:
+   ```bash
+   python main.py
+   ```
+
+### Frontend 3D Dashboard Setup
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install npm dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+   *Note: If script execution is restricted on Windows, launch with:*
+   ```powershell
+   powershell -ExecutionPolicy Bypass -Command "npm run dev"
+   ```
+4. Open your browser to `http://localhost:5173/` to view the interactive 3D digital twin, execute attack path scenarios, and inspect device risk clearance status.
 
 ⸻
 
