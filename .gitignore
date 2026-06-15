@@ -12,7 +12,6 @@ venv/
 
 # Generated pipeline artifacts
 outputs/
-debug/
 debug_raw_output.txt
 debug_repaired_output.json
 
