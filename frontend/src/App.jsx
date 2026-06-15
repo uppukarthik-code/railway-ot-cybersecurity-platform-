@@ -8,6 +8,8 @@ import topology from "./data/topology.json";
 import AttackSimulator  from "./AttackSimulator";
 import RemediationPanel from "./RemediationPanel";
 import Scene3D          from "./Scene3D";
+import { buildGraph } from "./AttackPathEngine";
+import { computeDeviceClearance } from "./RemediationEngine";
 
 // ── Font injection ───────────────────────────────────────────
 const FONT_LINK = document.createElement("link");
@@ -155,16 +157,10 @@ export default function App() {
       const ids = result.path.map((s) => s.id);
       setAttackNodeIds(ids);
       setActiveNodeId(null);
-      // Compute cleared nodes from remediation engine
-      import("./RemediationEngine").then(({ computeDeviceClearance, buildRecommendations }) => {
-        import("./AttackPathEngine").then(({ buildGraph }) => {
-          import("./data/topology.json", { assert: { type: "json" } }).then(({ default: topo }) => {
-            const graph = buildGraph(topo);
-            const clearance = computeDeviceClearance(graph, result);
-            setClearedNodeIds(clearance.clearedDevices.map((d) => d.id));
-          });
-        });
-      });
+      
+      const graph = buildGraph(topology);
+      const clearance = computeDeviceClearance(graph, result);
+      setClearedNodeIds(clearance.clearedDevices.map((d) => d.id));
     }
   }, []);
 
